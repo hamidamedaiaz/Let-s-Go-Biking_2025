@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1c1c1c;
+    color: white;
+    height: 100%;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+
+
+/* Container for Itinéraire and Mode dropdown */
+.dropdown-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* Styling for Itinéraire button */
+.dropdown {
+    background-color: #444;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    left: 50%;
+    top: 20px;
+
+    z-index: 1000;
+}
+
+.dropdown i {
+    margin-right: 10px;
+    justify-content: flex-start;
+}
+
+/* Styling for new mode dropdown (Vélo or Piéton) */
+.mode-dropdown {
+    margin-left: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    height: 44px;
+}
+
+.mode-dropdown:hover {
+    background-color: #eee;
+}
+
+/* Map styling */
+#map {
+    width: 100%;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.sidebar {
+    background-color: #2c2c2c;
+    width: 400px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition:  width 0.5s ease;
+    transform: translateX(0); /* Sidebar is visible by default */
+    overflow: hidden;
+    justify-content: flex-start;
+
+}
+
+#sidebar.hidden {
+    transform: translateX(-100%); /* Sidebar hidden */
+}
+
+.hidden {
+    width: 0;
+    padding: 0;
+    transform: translateX(-100%);
+}
+
+.logo {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #444;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.input-group input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    padding: 5px 10px;
+}
+
+.input-group input {
+    color: #ccc;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: #ccc;
+}
+
+.search-button {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-button button {
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.search-button button i {
+    margin-right: 10px;
+}
+
+.search-button button:hover {
+    background-color: #777;
+}
+
+.notifications {
+    display: flex;
+    flex-direction: column; /* Organisation verticale */
+    gap: 15px; /* Espace entre les notifications */
+    position: absolute;
+    bottom: 20px; /* Affichage en bas de la barre latérale */
+    left: 20px; /* Ajustement horizontal par rapport au conteneur parent */
+    right: 20px; /* Ajustement horizontal */
+    max-height: calc(100% - 40px); /* Limite pour éviter le débordement */
+    overflow-y: auto; /* Ajoute un défilement si nécessaire */
+}
+
+/* Style des barres de défilement pour les notifications */
+.notifications::-webkit-scrollbar {
+    width: 8px;
+}
+
+.notifications::-webkit-scrollbar-track {
+    background: #444;
+    border-radius: 10px;
+}
+
+.notifications::-webkit-scrollbar-thumb {
+    background: #a47d65;
+    border-radius: 10px;
+}
+
+.notification {
+    min-height: 50px;
+    padding: 10px 20px; /* Ajustez les marges internes pour le texte */
+    padding-right: 50px; /* Laisser de l'espace pour le bouton delete */
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    background-color: #a47d65;
+    gap: 10px; /* Espace entre les icônes et le texte */
+    position: relative;
+    color: white;
+    word-wrap: break-word; /* Permet au texte de passer à la ligne */
+    overflow: hidden; /* Évite les débordements */
+}
+.notification p {
+    margin: 0;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.delete-notification {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.map {
+    flex-grow: 1;
+    transition: width 0.5s ease
+}
+
+.map.expanded {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+}
+
+/* Style for suggestion box */
+.suggestion-box {
+    background-color: black;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    padding: 5px 0;
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: #666 #333; /* Thumb color and track color */
+}
+
+/* For Webkit browsers (Chrome, Safari, Edge) */
+.suggestion-box::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+.suggestion-box::-webkit-scrollbar-track {
+    background: #333; /* Track color */
+    border-radius: 10px; /* Rounded edges */
+}
+
+.suggestion-box::-webkit-scrollbar-thumb {
+    background: #666; /* Thumb color */
+    border-radius: 10px; /* Rounded edges */
+}
+
+.suggestion-box::-webkit-scrollbar-thumb:hover {
+    background: #888; /* Thumb color on hover */
+}
+
+.suggestion-item {
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    font-size: 14px;
+}
+
+.suggestion-item:hover {
+    background-color: #444;
+    border-radius: 5px;
+}
+
+
+.suggestion-item {
+    padding: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+.suggestion-item:hover {
+    background-color: #a47d65;
+}
+
+#pagination {
+    display: none; /* Hidden by default */
+    justify-content: center; /* Center the buttons */
+    align-items: center; /* Align buttons vertically */
+    margin-top: 20px;
+    gap: 10px; /* Small distance between buttons */
+}
+
+.pagination-button {
+    background-color: #a47d65; /* Light blue */
+    color: white; /* White text */
+    border: none; /* Remove border */
+    width: 50px; /* Circular button */
+    height: 50px; /* Circular button */
+    border-radius: 50%; /* Fully rounded */
+    font-size: 20px; /* Large font for arrows */
+    cursor: pointer; /* Pointer cursor on hover */
+    display: flex; /* Center arrow horizontally and vertically */
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effect */
+}
+
+.pagination-button:disabled {
+    background-color: #cccccc; /* Grey for disabled state */
+    cursor: not-allowed;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: #7a5640; /* Darker blue on hover */
+    transform: scale(1.1); /* Slight zoom effect */
+}
+#sidebar.hidden {
+    transform: translateX(-100%); /* Cache la barre latérale */
+    width: 0;
+}

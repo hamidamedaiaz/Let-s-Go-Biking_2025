@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BahiaMap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+</head>
+
+<body>
+
+    <!-- Dropdown container for both Itinéraire button and Mode dropdown -->
+    <div class="dropdown-container">
+        <!-- Itinéraire Button -->
+        <button id="itineraryBtn" class="dropdown">
+            <i class="fas fa-map-signs"></i> Itinerary
+        </button>
+
+        <!-- New Mode dropdown (Vélo or Piéton) -->
+        <select id="mode" class="mode-dropdown">
+            <option value="bike">Bike</option>
+            <option value="pieton">Pedestrian</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="logo">BahiaMap</div>
+            <div class="input-box">
+                <label for="start-point">Choose a starting point</label>
+                <div class="input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="start-point" placeholder="Start point">
+                </div>
+            </div>
+            <div class="input-box">
+                <label for="destination">Choose a destination</label>
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="destination" placeholder="Destination">
+                </div>
+            </div>
+
+            <div class="search-button">
+                <button id="searchMap"><i class="fas fa-search-location"></i> Search</button>
+            </div>
+
+            <!-- Somewhere in your HTML, add a container to show the preferred option -->
+            <div id="preferredOption" style="margin-top: 20px; font-weight: bold; color: white;"></div>
+
+
+            <div class="notifications" id="notifications">
+            </div>
+            <div id="pagination" class="active">
+                <button class="pagination-button" id="prevBtn" disabled>&larr;</button> <!-- Left arrow -->
+                <button class="pagination-button" id="nextBtn">&rarr;</button> <!-- Right arrow -->
+            </div>
+        </div>
+
+        <div class="map" id="map" style="height: 100vh;"></div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./scripts/script.js"></script>
+
+</body>
+
+</html>
